@@ -1,0 +1,85 @@
+managed with additional save implementation in class zbp_i_tm_evt_run unique;
+strict ( 2 );
+
+define behavior for ZI_TM_EVT_RUN alias Run
+persistent table ztm_evt_run
+lock master
+authorization master ( global, instance )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+
+  event ProcessingRequested;
+
+  field ( readonly, numbering : managed ) RunUUID;
+  field ( mandatory : create, readonly : update )
+    FreightOrderUUID, OriginUser, RequestedAt;
+  field ( readonly )
+    CreatedBy, CreatedAt, LastChangedBy,
+    LastChangedAt, LocalLastChangedAt;
+
+  association _Documents { create; }
+
+  validation ValidateRunIdentity on save { create; update; }
+
+  mapping for ztm_evt_run
+  {
+    RunUUID = run_uuid;
+    FreightOrderUUID = freight_order_uuid;
+    OriginUser = origin_user;
+    RequestedAt = requested_at;
+    SourceEventAt = source_event_at;
+    DestinationEventAt = destination_event_at;
+    ProcessingStatus = processing_status;
+    CurrentStep = current_step;
+    RetryCount = retry_count;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZI_TM_EVT_DOC alias Document
+persistent table ztm_evt_doc
+lock dependent by _Run
+authorization dependent by _Run
+etag master LocalLastChangedAt
+{
+  update;
+
+  field ( readonly, numbering : managed ) DocumentUUID;
+  field ( readonly )
+    RunUUID, CreatedBy, CreatedAt, LastChangedBy,
+    LastChangedAt, LocalLastChangedAt;
+  field ( mandatory : create, readonly : update ) DocumentRole;
+  field ( readonly : update )
+    WarehouseDocUUID, OutboundDelivery, WarehouseOrder, Warehouse;
+
+  association _Run;
+
+  mapping for ztm_evt_doc
+  {
+    DocumentUUID = document_uuid;
+    RunUUID = run_uuid;
+    DocumentRole = document_role;
+    WarehouseDocUUID = warehouse_doc_uuid;
+    OutboundDelivery = outbound_delivery;
+    WarehouseOrder = warehouse_order;
+    Warehouse = warehouse;
+    ProcessingStatus = processing_status;
+    GIStatus = gi_status;
+    PickingStatus = picking_status;
+    AttemptCount = attempt_count;
+    LastAttemptAt = last_attempt_at;
+    LastCheckedAt = last_checked_at;
+    LastHTTPStatus = last_http_status;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

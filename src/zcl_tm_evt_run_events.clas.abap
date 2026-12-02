@@ -1,0 +1,8 @@
+CLASS zcl_tm_evt_run_events DEFINITION
+  PUBLIC ABSTRACT FINAL FOR EVENTS OF zi_tm_evt_run.
+  PUBLIC SECTION.
+ENDCLASS.
+
+CLASS zcl_tm_evt_run_events IMPLEMENTATION.
+ENDCLASS.
+

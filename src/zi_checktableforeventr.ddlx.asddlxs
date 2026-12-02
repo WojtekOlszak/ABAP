@@ -1,0 +1,59 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Check Table for Event Reporting', 
+    typeNamePlural: 'Check Table for Event Reporting', 
+    title: {
+      type: #STANDARD, 
+      value: 'UserName'
+    }
+  }
+}
+@Search.searchable: true
+annotate view ZI_CheckTableForEventR with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @Search.defaultSearchElement: true
+  @Search.fuzzinessThreshold: 0.7 
+  @UI.facet: [ {
+    id: 'CheckTableForEventR', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Check Table for Event Reporting', 
+    position: 1 
+  } ]
+  UserName;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  AutoEvents;
+  
+  @UI.identification: [ {
+    position: 3 , 
+    label: 'ChangedBy'
+  } ]
+  @UI.lineItem: [ {
+    position: 3 , 
+    label: 'ChangedBy'
+  } ]
+  ChangedBy;
+  
+  @UI.identification: [ {
+    position: 4 , 
+    label: 'ChangedAt'
+  } ]
+  @UI.lineItem: [ {
+    position: 4 , 
+    label: 'ChangedAt'
+  } ]
+  ChangedAt;
+}

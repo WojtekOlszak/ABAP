@@ -1,0 +1,79 @@
+managed implementation in class ZBP_I_CHECKTABLEFOREVENTR_S unique;
+strict ( 2 );
+with draft;
+define behavior for ZI_CheckTableForEventR_S alias CheckTableForEveAll
+draft table ZTM_EVT_USE_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+{
+  field ( readonly )
+   SingletonID;
+
+  field ( notrigger )
+   SingletonID,
+   LastChangedAtMax;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare {
+    validation CheckTableForEventR ~ ValidateDataConsistency;
+  }
+
+  association _CheckTableForEventR { create ( features : instance ); with draft; }
+
+}
+
+define behavior for ZI_CheckTableForEventR alias CheckTableForEventR ##UNMAPPED_FIELD[SingletonID]
+persistent table ZTM_EVT_USER
+draft table ZTM_EVT_USER_D
+etag master LocalLastChangedAt
+lock dependent by _CheckTableForEveAll
+authorization dependent by _CheckTableForEveAll
+{
+  field ( mandatory : create )
+   UserName;
+
+  field ( readonly )
+   SingletonID,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   UserName;
+
+  field ( notrigger )
+   SingletonID,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+
+  update( features : global );
+  delete( features : global );
+
+  mapping for ZTM_EVT_USER
+  {
+    UserName = USER_NAME;
+    AutoEvents = AUTO_EVENTS;
+    ChangedBy = CHANGED_BY;
+    ChangedAt = CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+  association _CheckTableForEveAll { with draft; }
+
+  validation ValidateDataConsistency on save
+  {
+    create;
+    update;
+  }
+
+}

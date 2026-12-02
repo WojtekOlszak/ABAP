@@ -1,0 +1,6 @@
+@ObjectModel.leadingEntity.name: 'ZI_CheckTableForEventR_S'
+@OData.draftSessionSupported: true
+define service ZUI_CHECKTABLEFOREVENTR {
+  expose ZI_CHECKTABLEFOREVENTR_S as CheckTableForEveAll;
+  expose ZI_CHECKTABLEFOREVENTR as CheckTableForEventR;
+}

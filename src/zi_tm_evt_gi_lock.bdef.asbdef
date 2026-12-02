@@ -1,0 +1,39 @@
+managed implementation in class zbp_i_tm_evt_gi_lock unique;
+strict ( 2 );
+
+define behavior for ZI_TM_EVT_GI_LOCK alias PostingGuard
+persistent table ztm_evt_gi_lock
+lock master
+authorization master ( global )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+
+  field ( mandatory : create, readonly : update ) DocumentKind, DocumentID;
+  field ( readonly : update ) Warehouse;
+  field ( readonly )
+    CreatedBy, CreatedAt, LastChangedBy,
+    LastChangedAt, LocalLastChangedAt;
+
+  mapping for ztm_evt_gi_lock
+  {
+    DocumentKind = document_kind;
+    DocumentID = document_id;
+    Warehouse = warehouse;
+    OwnerRunUUID = owner_run_uuid;
+    OwnerDocumentUUID = owner_document_uuid;
+    AttemptUUID = attempt_uuid;
+    AttemptCount = attempt_count;
+    ProcessingStatus = processing_status;
+    GIStatus = gi_status;
+    LastHTTPStatus = last_http_status;
+    ClaimedAt = claimed_at;
+    LastCheckedAt = last_checked_at;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

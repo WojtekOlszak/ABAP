@@ -1,0 +1,7 @@
+CLASS zcl_tm_fo_exec_events DEFINITION
+  PUBLIC ABSTRACT FINAL FOR EVENTS OF i_freightordertp.
+  PUBLIC SECTION.
+ENDCLASS.
+
+CLASS zcl_tm_fo_exec_events IMPLEMENTATION.
+ENDCLASS.

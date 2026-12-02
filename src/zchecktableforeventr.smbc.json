@@ -1,0 +1,41 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Maintain Check Table for Event Reporting",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "serviceConfiguration": {
+    "serviceBinding": "ZUI_CHECKTABLEFOREVENTR_O4",
+    "serviceName": "ZUI_CHECKTABLEFOREVENTR_O4",
+    "serviceVersion": "0001",
+    "rootEntitySet": "CheckTableForEveAll",
+    "name": "Check Table for Event Reporting",
+    "transportObject": "ZCHECKTABLEFOREVENTRT",
+    "configurationGroup": "",
+    "skipRootEntity": false,
+    "skipWithoutCalculation": false
+  },
+  "appConfiguration": {
+    "listReport": {},
+    "objectPages": [
+      {
+        "entitySet": "CheckTableForEveAll",
+        "variantManagement": "control"
+      }
+    ],
+    "tableSettings": [
+      {
+        "entitySet": "CheckTableForEventR",
+        "tableType": "gridTable",
+        "selectAll": true,
+        "rowCountMode": "auto",
+        "frozenColumnCount": 1,
+        "creationModeName": "inlineCreationRows",
+        "createAtEnd": true,
+        "condensedTableLayout": true,
+        "widthIncludingColumnHeader": true
+      }
+    ]
+  }
+}

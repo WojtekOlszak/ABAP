@@ -1,0 +1,44 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Freight Order Event Logs"
+  },
+  "ui5AppDetails": {
+    "appId": "customer.ztm.fo.events.log"
+  },
+  "navigation": {
+    "targetMappingId": "ZTM_FO_EVT_LOG_UI5R_TM",
+    "semanticObject": "ZTMFOEventLog",
+    "action": "showList",
+    "desktop": true,
+    "tablet": true,
+    "parameters": [
+      {
+        "name": "LogObjectId",
+        "defaultValue": "ZTM_FO_EVT"
+      },
+      {
+        "name": "LogObjectSubId",
+        "defaultValue": "ZREADY_EVENTS"
+      }
+    ]
+  },
+  "tiles": [
+    {
+      "id": "ZTM_FO_EVT_LOG_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Freight Order Event Logs",
+        "subtitle": "Events"
+      }
+    }
+  ]
+}
