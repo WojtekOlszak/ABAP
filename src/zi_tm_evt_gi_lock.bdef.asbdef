@@ -12,9 +12,13 @@ etag master LocalLastChangedAt
 
   field ( mandatory : create, readonly : update ) DocumentKind, DocumentID;
   field ( readonly : update ) Warehouse;
+  field ( mandatory : create )
+    OwnerRunUUID, OwnerDocumentUUID, ProcessingStatus, LastCheckedAt;
   field ( readonly )
     CreatedBy, CreatedAt, LastChangedBy,
     LastChangedAt, LocalLastChangedAt;
+
+  validation ValidateGuardIdentity on save { create; update; }
 
   mapping for ztm_evt_gi_lock
   {
